@@ -109,6 +109,24 @@ const structuredData = {
         document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#121b32' : '#fafbff');
       })();
     </script>
+    {import.meta.env.PROD && (
+      <script define:vars={{ siteId: canonical.hostname }}>
+        const doNotTrack = navigator.doNotTrack ?? window.doNotTrack;
+        if (
+          window.location.hostname === siteId &&
+          doNotTrack !== '1' &&
+          doNotTrack !== 'yes' &&
+          navigator.globalPrivacyControl !== true
+        ) {
+          const tracker = document.createElement('script');
+          tracker.id = 'counterscale-script';
+          tracker.dataset.siteId = siteId;
+          tracker.src = 'https://analytics.alejandrofernandezcamello.me/tracker.js';
+          tracker.async = true;
+          document.head.append(tracker);
+        }
+      </script>
+    )}
   </head>
   <body class:list={{ 'is-home': !entry }}>
     <a class="skip-link" href="#main-content">{lang === 'es' ? 'Saltar al contenido' : 'Skip to content'}</a>
